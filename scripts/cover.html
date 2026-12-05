@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Baton cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  :root { --black: #0b0d0c; --ink: #141816; --line: rgba(255,255,255,.1); --text: #eef1ec; --muted: #a3aca2; --lime: #b8f35b; --amber: #f5c451; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body { background: var(--black); color: var(--text); font-family: Geist, system-ui, sans-serif; overflow: hidden; position: relative; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; }
+  .glow { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(184,243,91,.28), transparent 65%); }
+  .mono { font-family: "Geist Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-weight: 600; letter-spacing: -.055em; line-height: .92; }
+  .lime { color: var(--lime); }
+  .mark { display: inline-flex; align-items: center; gap: 14px; font-weight: 600; letter-spacing: -.03em; }
+  .browser { position: absolute; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; overflow: hidden; background: #0f1211; box-shadow: 0 50px 120px -40px rgba(0,0,0,.9), 0 0 0 1px rgba(184,243,91,.06); }
+  .bar { height: 40px; display: flex; align-items: center; gap: 7px; padding: 0 16px; border-bottom: 1px solid var(--line); background: #0f1211; }
+  .bar b { width: 10px; height: 10px; border-radius: 50%; background: #2a302d; }
+  .bar span { margin-left: 14px; font: 500 13px "Geist Mono", monospace; color: var(--muted); }
+  .browser img, .phone img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 9px; border-radius: 50px; background: #1b201e; border: 1px solid #2f3633; box-shadow: 0 60px 120px -40px rgba(0,0,0,.95), 0 0 70px -20px rgba(184,243,91,.35); }
+  .phone .scr { border-radius: 42px; overflow: hidden; position: relative; }
+  .phone { container-type: inline-size; }
+  .phone .pill { position: absolute; top: 2.4cqw; left: 50%; transform: translateX(-50%); width: 29cqw; height: 7.5cqw; border-radius: 5cqw; background: #000; z-index: 2; }
+  .phone .status { height: 11.5cqw; background: #0b0d0c; display: flex; align-items: center; justify-content: space-between; padding: 1cqw 8cqw 0 9cqw; font: 600 4cqw Geist, sans-serif; color: #eef1ec; }
+  .phone .status em { display: flex; gap: 1.4cqw; align-items: center; font-style: normal; }
+  .phone .status em i { display: block; background: #eef1ec; border-radius: .8cqw; }
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 7px; font: 500 15px "Geist Mono", monospace; border: 1px solid rgba(255,255,255,.18); background: rgba(20,24,22,.92); color: var(--muted); white-space: nowrap; box-shadow: 0 16px 40px -16px rgba(0,0,0,.8); }
+  .chip.lime { background: var(--lime); color: var(--black); border-color: var(--lime); }
+  .chip.amber { border-color: rgba(245,196,81,.5); color: var(--amber); background: rgba(245,196,81,.12); }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: block; }
+  .line { position: absolute; height: 1px; background: repeating-linear-gradient(90deg, rgba(184,243,91,.55) 0 5px, transparent 5px 10px); transform-origin: left center; }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = (s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1b201e"/><rect x="5" y="13" width="22" height="6" rx="3" transform="rotate(-35 16 16)" fill="#b8f35b"/><circle cx="23.5" cy="9.5" r="3" fill="#eef1ec"/></svg>`
+const browser = (img, style) => `<div class="browser" style="${style}"><div class="bar"><b></b><b></b><b></b><span>baton-ai-whatsapp-assistant.vercel.app</span></div><img src="${S(img)}"></div>`
+const status = `<div class="status"><span>9:41</span><em><i style="width:4.4cqw;height:2.6cqw;opacity:.9"></i><i style="width:6.4cqw;height:3cqw"></i></em></div>`
+const phone = (img, style) => `<div class="phone" style="${style}"><div class="scr"><div class="pill"></div>${status}<img src="${S(img)}"></div></div>`
+const chip = (t, cls, style) => `<span class="chip ${cls}" style="${style}"><i></i>${t}</span>`
+const glow = (style) => `<div class="glow" style="${style}"></div>`
+let html = ""
+if (mode === "cover") {
+  html = `${glow("width:1400px;height:1400px;right:-500px;bottom:-650px")}
+  <div style="position:absolute;left:96px;top:90px">
+    <div class="mark" style="font-size:34px">${mark(52)} baton</div>
+    <p class="mono" style="font-size:17px;margin-top:40px">AI WhatsApp assistant · salons, clinics, service businesses</p>
+    <h1 style="font-size:78px;margin-top:22px">Answers from <span class="lime">your</span> price list.<br>Books real slots.</h1>
+  </div>
+  ${browser("desktop-inbox", "left:520px;top:520px;width:1180px")}
+  ${phone("mobile-simulator", "left:110px;top:440px;width:360px")}
+  ${chip("Balayage · from £185", "", "left:500px;top:470px")}
+  ${chip("FAQ · patch test", "", "left:770px;top:430px")}
+  ${chip("Booked · HV-7Q2M", "lime", "left:1040px;top:470px")}
+  ${chip("Handed to Jo", "amber", "left:1290px;top:430px")}`
+} else if (mode === "fiverr" || mode === "og") {
+  const og = mode === "og"
+  html = `${glow(`width:1000px;height:1000px;right:-360px;bottom:-560px`)}
+  <div style="position:absolute;left:58px;top:${og ? 56 : 70}px;width:${og ? 520 : 560}px">
+    <div class="mark" style="font-size:26px">${mark(40)} baton</div>
+    <h1 style="font-size:${og ? 62 : 70}px;margin-top:${og ? 26 : 34}px">AI WhatsApp assistant that <span class="lime">books</span>.</h1>
+    <p style="font-size:${og ? 21 : 23}px;line-height:1.4;color:var(--muted);margin-top:20px">Answers from your price list and FAQ, offers real times, books them, and hands off to a person.</p>
+    <p class="mono" style="font-size:13px;margin-top:24px">Next.js · Claude tool calling · WhatsApp Cloud API</p>
+  </div>
+  ${browser("desktop-inbox", `left:${og ? 630 : 680}px;top:${og ? 90 : 110}px;width:${og ? 900 : 980}px`)}
+  ${phone("mobile-chat", `left:${og ? 560 : 600}px;top:${og ? 160 : 200}px;width:${og ? 220 : 250}px;padding:7px;border-radius:36px`)}`
+} else if (mode === "dribbble") {
+  html = `${glow("width:1300px;height:1300px;left:150px;top:-200px")}
+  <div style="position:absolute;left:52%;top:47%;width:800px;height:900px;transform:translate(-50%,-50%) perspective(2400px) rotateY(-12deg) rotateX(6deg);border-radius:18px;overflow:hidden;border:1px solid rgba(184,243,91,.35);box-shadow:0 80px 160px -40px rgba(0,0,0,.95);background:#0b0d0c">
+    <img src="${S("detail-thread")}" style="width:100%;display:block;margin-top:-40px">
+    <div style="position:absolute;inset:auto 0 0 0;height:140px;background:linear-gradient(transparent,#0b0d0c)"></div>
+  </div>
+  <div style="position:absolute;left:72px;bottom:60px" class="mark">${mark(40)} <span style="font-size:24px">baton</span> <span class="mono" style="font-size:14px;margin-left:10px">every reply cites its source</span></div>`
+} else if (mode === "frame") {
+  html = `${glow("width:1300px;height:1300px;right:-500px;top:-600px")}
+  <div style="position:absolute;left:96px;top:80px;width:1400px">
+    <div class="mark" style="font-size:22px">${mark(34)} baton</div>
+    <h1 style="font-size:66px;margin-top:30px;letter-spacing:-.045em">${q.get("title")}</h1>
+    <p style="font-size:25px;color:var(--muted);margin-top:16px">${q.get("sub")}</p>
+  </div>
+  ${browser(q.get("shot"), "left:96px;top:350px;width:1408px")}`
+} else if (mode === "phones") {
+  const shots = (q.get("shots") || "").split(",")
+  html = `${glow("width:1500px;height:1500px;left:50px;top:200px")}
+  <div style="position:absolute;left:96px;top:80px;width:1400px">
+    <div class="mark" style="font-size:22px">${mark(34)} baton</div>
+    <h1 style="font-size:66px;margin-top:30px;letter-spacing:-.045em">${q.get("title")}</h1>
+    <p style="font-size:25px;color:var(--muted);margin-top:16px">${q.get("sub")}</p>
+  </div>
+  ${shots.map((s, i) => phone(s, `left:${215 + i * 410}px;top:${i === 1 ? 330 : 380}px;width:350px`)).join("")}`
+}
+document.body.insertAdjacentHTML("beforeend", html)
+</script>
+</body>
+</html>

@@ -1,26 +1,190 @@
+@layer theme, base, components, utilities;
+
+/* Tailwind + only the HeroUI pieces Baton uses (the full bundle is ~500 KB). */
 @import "tailwindcss";
+@import "@heroui/styles/base/base.css" layer(base);
+@import "@heroui/styles/base/scrollbar.css" layer(base);
+@import "@heroui/styles/base/overlay-motion.css" layer(base);
+@import "@heroui/styles/components/close-button.css" layer(components);
+@import "@heroui/styles/components/label.css" layer(components);
+@import "@heroui/styles/components/button.css" layer(components);
+@import "@heroui/styles/components/switch.css" layer(components);
+@import "@heroui/styles/components/tabs.css" layer(components);
+@import "@heroui/styles/components/accordion.css" layer(components);
+@import "@heroui/styles/components/toast.css" layer(components);
+@import "@heroui/styles/themes/default";
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+
+/* ==========================================================================
+   Baton design system — dark-first, sharp.
+   Near-black base, lime accent, soft grey glass panels, Geist + Geist Mono.
+   ========================================================================== */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bt-black: #0b0d0c;
+  --bt-ink-900: #0f1211;
+  --bt-ink-800: #141816;
+  --bt-ink-700: #1b201e;
+  --bt-ink-600: #232926;
+  --bt-text: #eef1ec;
+  --bt-muted: #a3aca2; /* 7.9:1 on black */
+  --bt-faint: #7d867c; /* large text / decoration only */
+  --bt-line: rgb(255 255 255 / 0.08);
+  --bt-line-strong: rgb(255 255 255 / 0.15);
+  --bt-lime: #b8f35b;
+  --bt-lime-600: #a3e046;
+  --bt-lime-soft: rgb(184 243 91 / 0.12);
+  --bt-amber: #f5c451;
+  --bt-amber-soft: rgb(245 196 81 / 0.14);
+  --bt-red: #ff7b6e;
+  --bt-human: #e9e4d6;
+
+  --bt-glass: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.02));
+  --bt-radius-sm: 6px;
+  --bt-radius: 10px;
+  --bt-radius-lg: 16px;
+
+  --bt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bt-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bt-dur-fast: 140ms;
+  --bt-dur: 260ms;
+  --bt-dur-slow: 520ms;
+
+  --bt-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -24px rgb(0 0 0 / 0.8);
+  --bt-shadow-lime: 0 0 0 1px rgb(184 243 91 / 0.35), 0 10px 30px -12px rgb(184 243 91 / 0.35);
+}
+
+/* HeroUI theme, mapped to Baton */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: var(--bt-black);
+  --foreground: var(--bt-text);
+  --surface: var(--bt-ink-800);
+  --surface-foreground: var(--bt-text);
+  --surface-secondary: var(--bt-ink-700);
+  --surface-tertiary: var(--bt-ink-600);
+  --overlay: var(--bt-ink-800);
+  --overlay-foreground: var(--bt-text);
+  --muted: var(--bt-muted);
+  --default: var(--bt-ink-700);
+  --default-foreground: var(--bt-text);
+  --accent: var(--bt-lime);
+  --accent-foreground: var(--bt-black);
+  --success: var(--bt-lime);
+  --success-foreground: var(--bt-black);
+  --warning: var(--bt-amber);
+  --warning-foreground: var(--bt-black);
+  --danger: var(--bt-red);
+  --danger-foreground: var(--bt-black);
+  --field-background: var(--bt-ink-800);
+  --field-foreground: var(--bt-text);
+  --field-placeholder: var(--bt-muted);
+  --field-border: var(--bt-line-strong);
+  --border: var(--bt-line-strong);
+  --separator: var(--bt-line);
+  --focus: var(--bt-lime);
+  --segment: var(--bt-ink-600);
+  --radius: var(--bt-radius-sm);
+  --field-radius: var(--bt-radius-sm);
+  --accent-soft-foreground: var(--bt-lime);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-black: var(--bt-black);
+  --color-ink-900: var(--bt-ink-900);
+  --color-ink-800: var(--bt-ink-800);
+  --color-ink-700: var(--bt-ink-700);
+  --color-ink-600: var(--bt-ink-600);
+  --color-text: var(--bt-text);
+  --color-muted: var(--bt-muted);
+  --color-faint: var(--bt-faint);
+  --color-line: var(--bt-line);
+  --color-line-strong: var(--bt-line-strong);
+  --color-lime: var(--bt-lime);
+  --color-lime-600: var(--bt-lime-600);
+  --color-lime-soft: var(--bt-lime-soft);
+  --color-amber: var(--bt-amber);
+  --color-amber-soft: var(--bt-amber-soft);
+  --color-red: var(--bt-red);
+  --color-human: var(--bt-human);
+
+  --radius-bt-sm: var(--bt-radius-sm);
+  --radius-bt: var(--bt-radius);
+  --radius-bt-lg: var(--bt-radius-lg);
+
+  --text-display: clamp(2.6rem, 1.6rem + 4.2vw, 4.6rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.05em;
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.04em;
+  --text-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.03em;
+
+  --shadow-bt: var(--bt-shadow);
+  --shadow-lime: var(--bt-shadow-lime);
+  --ease-bt: var(--bt-ease);
+  --ease-spring: var(--bt-ease-spring);
+
+  --animate-blink: blink 1.2s ease-in-out infinite;
+  --animate-rise: rise var(--bt-dur-slow) var(--bt-ease) both;
+  @keyframes blink {
+    0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-2px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 }
 
+html {
+  background: var(--bt-black);
+  color: var(--bt-text);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bt-black);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--bt-lime); color: var(--bt-black); }
+:focus-visible { outline: 2px solid var(--bt-lime); outline-offset: 2px; }
+
+/* HeroUI overrides: sharper corners and 44px touch targets */
+.button { min-height: 44px; border-radius: var(--bt-radius-sm); font-weight: 600; letter-spacing: -0.01em; }
+.button--lg { min-height: 52px; padding-inline: 1.375rem; font-size: 1rem; }
+.button--primary { --button-bg: var(--bt-lime); --button-bg-hover: var(--bt-lime-600); --button-fg: var(--bt-black); }
+.button--secondary { --button-bg: var(--bt-ink-700); --button-bg-hover: var(--bt-ink-600); --button-fg: var(--bt-text); }
+.button--outline { border: 1px solid var(--bt-line-strong); }
+@media (min-width: 768px) { .button--sm { min-height: 36px; } }
+
+/* Shared building blocks */
+.bt-container { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: clamp(1rem, 0.4rem + 2.5vw, 2rem); }
+.bt-glass { background: var(--bt-glass), var(--bt-ink-900); border: 1px solid var(--bt-line); border-radius: var(--bt-radius); box-shadow: var(--bt-shadow); }
+.bt-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bt-muted); }
+.bt-grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.bt-tnum { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
