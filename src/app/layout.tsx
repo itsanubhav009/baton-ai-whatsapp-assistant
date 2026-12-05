@@ -14,7 +14,6 @@ export const metadata: Metadata = {
   description:
     "Baton answers your business's WhatsApp in seconds from your own price list and FAQ, offers real appointment times, books them, and hands tricky chats to a person.",
   applicationName: "Baton",
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "Baton",

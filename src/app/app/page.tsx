@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Suspense } from "react"
 import { Inbox } from "@/components/app/inbox"
 
-export const metadata: Metadata = { title: "Inbox" }
+export const metadata: Metadata = { title: "Inbox", alternates: { canonical: "/app" } }
 
 export default function InboxPage() {
   return (

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { PageHead } from "@/components/app/page-head"
 import { KnowledgeEditor } from "@/components/app/knowledge-editor"
 
-export const metadata: Metadata = { title: "Knowledge base" }
+export const metadata: Metadata = { title: "Knowledge base", alternates: { canonical: "/app/knowledge" } }
 
 export default function KnowledgePage() {
   return (

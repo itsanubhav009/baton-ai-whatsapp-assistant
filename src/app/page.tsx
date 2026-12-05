@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, BellRing, CalendarCheck2, Inbox, Languages, Quote, ShieldAlert, Tag } from "lucide-react"
 import { SiteHeader } from "@/components/site/header"
@@ -6,6 +7,8 @@ import { PhoneSimulator } from "@/components/chat/phone-simulator"
 import { BeamDiagram } from "@/components/landing/beam-diagram"
 import { LandingFaq } from "@/components/landing/faq"
 import { DemoTickers } from "@/components/landing/demo-tickers"
+
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 const features = [
   { icon: Quote, title: "Answers that show their source", body: "Every reply is grounded in your price list, hours and FAQ, and shows which item it used. Staff can check any answer at a glance." },

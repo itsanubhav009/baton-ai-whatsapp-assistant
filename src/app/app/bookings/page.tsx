@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { PageHead } from "@/components/app/page-head"
 import { BookingsList } from "@/components/app/bookings-list"
 
-export const metadata: Metadata = { title: "Bookings" }
+export const metadata: Metadata = { title: "Bookings", alternates: { canonical: "/app/bookings" } }
 
 export default function BookingsPage() {
   return (
