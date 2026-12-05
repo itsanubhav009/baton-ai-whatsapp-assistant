@@ -145,7 +145,7 @@ async function video(browser: Browser) {
   await page.waitForURL(/\/app/)
   await pause(1200)
   await page.getByTestId("conversation-list").getByText("You (website demo)").click()
-  await pause(3500)
+  await pause(2200)
   await ctx.close()
   const file = (await readdir(dir)).find((f) => f.endsWith(".webm"))
   if (file) await rename(path.join(dir, file), path.join(OUT, "walkthrough.webm"))

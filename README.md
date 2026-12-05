@@ -28,7 +28,7 @@
 |---|---|---|
 | ![Mobile simulator](screenshots/mobile-simulator.png) | ![Mobile chat](screenshots/mobile-chat.png) | ![Mobile hand-off](screenshots/mobile-handoff.png) |
 
-Walkthrough video (mobile, 26 s): [`screenshots/walkthrough.webm`](screenshots/walkthrough.webm) · [MP4](screenshots/walkthrough.mp4)
+Walkthrough video (mobile, 30 s): [`screenshots/walkthrough.webm`](screenshots/walkthrough.webm) · [MP4](screenshots/walkthrough.mp4)
 
 ## Stack
 
