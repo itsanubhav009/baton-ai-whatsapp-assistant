@@ -94,7 +94,16 @@ The app header shows whether live AI is on. Keys are only read on the server and
 
 Mobile, measured on the live site with Lighthouse 13.7.
 
-LIGHTHOUSE_TABLE
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| `/` landing + simulator | 99 | 100 | 100 | 100 |
+| `/app` inbox | 100 | 100 | 100 | 100 |
+| `/app/knowledge` | 100 | 100 | 100 | 100 |
+| `/app/bookings` | 100 | 100 | 100 | 100 |
+| `/app/escalation` | 100 | 100 | 100 | 100 |
+| `/app/analytics` | 100 | 100 | 100 | 100 |
+
+Landing: LCP 1.4 s, TBT 20 ms, CLS 0. Measured 5 December 2026.
 
 ## Image credits
 
